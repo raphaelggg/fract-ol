@@ -6,7 +6,7 @@
 #    By: ragolden <ragolden@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/06/13 19:47:25 by ragolden          #+#    #+#              #
-#    Updated: 2026/06/13 19:52:54 by ragolden         ###   ########.fr        #
+#    Updated: 2026/06/16 21:24:08 by ragolden         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,7 +33,7 @@ all: $(NAME)
 
 $(OBJ_DIR)/%.o: srcs/%.c
 	@mkdir -p $(OBJ_DIR)
-	$(CC) $(CFLAGS) -I./includes -I./mlx -I./libft -c $< -o $@
+	$(CC) $(CFLAGS) -I./inc -I./mlx -I./libft -c $< -o $@
 
 $(NAME): $(LIBFT) $(MLX) $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(LFLAGS) -o $(NAME)

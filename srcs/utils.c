@@ -6,7 +6,7 @@
 /*   By: ragolden <ragolden@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/13 21:16:13 by ragolden          #+#    #+#             */
-/*   Updated: 2026/06/16 17:12:51 by ragolden         ###   ########.fr       */
+/*   Updated: 2026/06/16 22:13:02 by ragolden         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,4 +77,17 @@ t_complex	square(t_complex z)
 	res.real = z.real * z.real - z.imaginary * z.imaginary;
 	res.imaginary = 2 * z.real * z.imaginary;
 	return (res);
+}
+
+void	zoom(t_fractol *fractal, double factor)
+{
+	double	center_r;
+	double	center_i;
+
+	center_r = (fractal->max_r + fractal->min_r) / 2;
+	center_i = (fractal->max_i + fractal->min_i) / 2;
+	fractal->min_r = center_r + (fractal->min_r - center_r) * factor;
+	fractal->max_r = center_r + (fractal->max_r - center_r) * factor;
+	fractal->min_i = center_i + (fractal->min_i - center_i) * factor;
+	fractal->max_i = center_i + (fractal->max_i - center_i) * factor;
 }

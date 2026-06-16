@@ -6,7 +6,7 @@
 /*   By: ragolden <ragolden@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/13 18:57:06 by ragolden          #+#    #+#             */
-/*   Updated: 2026/06/16 16:45:08 by ragolden         ###   ########.fr       */
+/*   Updated: 2026/06/16 22:26:26 by ragolden         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include "libft.h"
 # include "mlx.h"
 # include <math.h>
+# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -77,6 +78,7 @@ typedef struct s_fratol
 /* === MAIN === */
 void			init_fractol(t_fractol *fractal);
 void			clean_exit(t_fractol *fractal, int status);
+void			setup_hooks(t_fractol *fractal);
 
 /* === RENDER === */
 void			render(t_fractol *fractal);
@@ -99,5 +101,6 @@ double			ft_atof(char *str);
 double			scale(int px, double min, double max, int size);
 int				is_valid_double(char *str);
 t_complex		square(t_complex z);
+void			zoom(t_fractol *fractal, double factor);
 
 #endif

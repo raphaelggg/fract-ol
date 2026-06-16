@@ -6,7 +6,7 @@
 /*   By: ragolden <ragolden@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/16 16:33:17 by ragolden          #+#    #+#             */
-/*   Updated: 2026/06/16 17:09:34 by ragolden         ###   ########.fr       */
+/*   Updated: 2026/06/16 22:04:30 by ragolden         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,6 @@ int	close_hook(t_fractol *fractal)
 {
 	clean_exit(fractal, 0);
 	return (0);
-}
-
-static double	move_step(double max, double min)
-{
-	return ((max - min) * 0.1);
 }
 
 static void	help_arrows(int key, t_fractol *fractal, double step_real,
@@ -48,6 +43,11 @@ static void	help_arrows(int key, t_fractol *fractal, double step_real,
 	}
 }
 
+static double	move_step(double max, double min)
+{
+	return ((max - min) * 0.1);
+}
+
 int	key_hook(int key, t_fractol *fractal)
 {
 	double	step_real;
@@ -67,11 +67,9 @@ int	mouse_hook(int button, int x, int y, t_fractol *fractal)
 	(void)x;
 	(void)y;
 	if (button == MOUSE_UP)
-	{
-	}
+		zoom(fractal, ZOOM_IN);
 	else if (button == MOUSE_DOWN)
-	{
-	}
+		zoom(fractal, ZOOM_OUT);
 	render(fractal);
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: ragolden <ragolden@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/13 20:46:09 by ragolden          #+#    #+#             */
-/*   Updated: 2026/06/16 16:43:51 by ragolden         ###   ########.fr       */
+/*   Updated: 2026/06/16 22:22:01 by ragolden         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,40 @@ void	clean_exit(t_fractol *fractal, int status)
 		free(fractal->mlx_connexion);
 	}
 	exit(status);
+}
+
+void	init_fractol(t_fractol *fractal)
+{
+	fractal->mlx_connexion = mlx_init();
+	fractal->mlx_window = mlx_new_window(fractal->mlx_connexion, WIDTH, HEIGHT,
+			"fract-ol");
+	fractal->mlx_image = mlx_new_image(fractal->mlx_connexion, WIDTH, HEIGHT);
+	fractal->px_adress = mlx_get_data_addr(fractal->mlx_image,
+			&fractal->bits_per_px, &fractal->line_len, &fractal->endian);
+	fractal->min_r = -2.0;
+	fractal->max_r = 2.0;
+	fractal->min_i = -2.0;
+	fractal->max_i = 2.0;
+}
+
+void	setup_hooks(t_fractol *fractal)
+{
+	mlx_hook(fractal->mlx_window, KEY_PRESS, 1L << 0,
+		(int (*)(void))(void *)key_hook, fractal);
+	mlx_hook(fractal->mlx_window, BUTTON_PRESS, 1L << 2,
+		(int (*)(void))(void *)mouse_hook, fractal);
+	mlx_hook(fractal->mlx_window, DESTROY, 0,
+		(int (*)(void))(void *)close_hook, fractal);
+}
+
+static void	usage_msg(void)
+{
+	ft_putstr_fd("Invalid arguments.\n", 2);
+	ft_putstr_fd("Usage:\n\n", 2);
+	ft_putstr_fd(" ./fractol mandelbrot\n", 2);
+	ft_putstr_fd(" ./fractol julia <real> <imaginary>\n", 2);
+	ft_putstr_fd("Example\n./fractol julia 0.285 0.01\n", 2);
+	ft_putstr_fd("Example\n./fractol julia -0.7 0.27\n", 2);
 }
 
 int	main(int ac, char **av)
@@ -44,13 +78,12 @@ int	main(int ac, char **av)
 	}
 	else
 	{
-		ft_putstr_fd("Invalid arguments.\n", 2);
-		ft_putstr_fd("./fractol mandelbrot.\n", 2);
-		ft_putstr_fd("./fractol julia <real> <imaginary>\n", 2);
-		ft_putstr_fd("Exemple\n./fractol julia 0.285 0.01\n", 2);
+		usage_msg();
 		return (1);
 	}
 	init_fractol(&fractal);
+	setup_hooks(&fractal);
+	render(&fractal);
 	mlx_loop(fractal.mlx_connexion);
 	return (0);
 }
